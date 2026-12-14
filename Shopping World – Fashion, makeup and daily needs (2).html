@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shopping World – Fashion, makeup and daily needs</title>
+<meta name="claude:search" content="An online shop for women's, men's and kids' clothing, makeup, accessories, footwear and daily groceries at or below local market prices. Pick size and colour, see the discount against market price, add to cart and place a pickup or delivery order. Also called a boutique, fashion store or neighbourhood market shop.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#faf6fb;--surface:#fff;--ink:#2a1233;--muted:#6d5a76;--brand:#c01f63;--brand-ink:#fff;--gold:#ffb938;--line:#eadff0;--save:#e5f5ee;--savec:#14724f;--head:#2a1233;--head-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150b1a;--surface:#21122a;--ink:#f6eefa;--muted:#b9a6c4;--brand:#ff5c9a;--brand-ink:#1a0712;--line:#38244a;--save:#17342a;--savec:#5fd6a4}}
+:root[data-theme="dark"]{--bg:#150b1a;--surface:#21122a;--ink:#f6eefa;--muted:#b9a6c4;--brand:#ff5c9a;--brand-ink:#1a0712;--line:#38244a;--save:#17342a;--savec:#5fd6a4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Public Sans",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--head);color:var(--head-ink);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.7rem;font-weight:800;flex:1;line-height:1}.wm small{display:block;font:400 .66rem "Public Sans",sans-serif;letter-spacing:.14em;color:#d9c8e3;margin-top:3px}
+.cartbtn{background:var(--gold);color:#2a1700;border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer}
+.hero{background:var(--head);color:var(--head-ink);padding:8px 16px 36px}
+.hero>div{max-width:1120px;margin:0 auto}
+.hero h1{font-size:clamp(2.1rem,6vw,3.8rem);font-weight:800;line-height:1.05;max-width:16ch}
+.hero p{color:#d9c8e3;max-width:54ch;margin:12px 0 18px}
+.dots{display:flex}
+.dots i{width:34px;height:34px;border-radius:50%;border:3px solid var(--head);margin-right:-8px}
+.tools{max-width:1120px;margin:0 auto;padding:16px 16px 8px;display:grid;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=search],select,.field{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input[type=search]{flex:1 1 220px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+main{max-width:1120px;margin:0 auto;padding:4px 16px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;font-size:3.6rem;height:150px;display:grid;place-items:center;transition:background .25s}
+.off{position:absolute;top:10px;left:10px;background:var(--gold);color:#2a1700;font-size:.82rem;font-weight:800;border-radius:999px;padding:2px 10px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-size:1.05rem;font-weight:600}
+.unit{color:var(--muted);font-size:.88rem}
+.price{font-size:1.35rem;font-weight:800;font-family:"Bricolage Grotesque",sans-serif}
+.was{color:var(--muted);text-decoration:line-through;margin-left:6px;font-size:.9rem}
+.tag{color:var(--savec);font-size:.85rem;font-weight:600}
+.sw{display:flex;gap:7px;flex-wrap:wrap}
+.sw button{width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--brand)}
+.sz{display:flex;gap:6px;flex-wrap:wrap}
+.sz button{border:1px solid var(--line);background:none;border-radius:8px;padding:2px 9px;cursor:pointer;font-size:.85rem}
+.sz button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.add{margin-top:auto;border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);padding:10px;font-weight:600;cursor:pointer}
+.empty{padding:40px 0;color:var(--muted)}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--brand);border-radius:10px;min-width:104px}
+.qty button{border:0;background:none;width:34px;height:34px;font-size:1.2rem;cursor:pointer;color:var(--brand)}
+aside{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--surface);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:10;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+aside.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9;display:none}
+.scrim.open{display:block}
+.lines{flex:1;overflow:auto;margin:12px 0}
+.line{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.line .n{flex:1}
+.dot{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:1.3rem}
+.sum{border-top:2px solid var(--ink);padding-top:10px;display:grid;gap:4px}
+.sum div{display:flex;justify-content:space-between}
+.sum .save{color:var(--savec);font-weight:600}
+.form{display:grid;gap:8px;margin-top:10px}
+.form .field{width:100%}
+.go{border:0;border-radius:12px;background:var(--gold);color:#2a1700;padding:12px;font-weight:800;cursor:pointer}
+.x{border:0;background:none;font-size:1.6rem;cursor:pointer}
+.msg{background:var(--save);border-radius:12px;padding:14px;margin-top:10px}
+.err{color:var(--brand);font-size:.9rem;min-height:1.2em}
+@media (prefers-reduced-motion:reduce){aside,.pic{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 64 64" width="58" height="58" role="img" aria-label="Shopping World logo"><defs><clipPath id="bagclip"><path d="M8 30h48l-3 27a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z"/></clipPath><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9cc2"/><stop offset="1" stop-color="#c81e62"/></linearGradient><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ff7a7a"/><stop offset=".5" stop-color="#d62839"/><stop offset="1" stop-color="#8f0f1e"/></linearGradient><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#e0a31a"/><stop offset="1" stop-color="#9a6a08"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><ellipse cx="33" cy="61.5" rx="22" ry="2.2" fill="#000" fill-opacity=".45" filter="url(#sh)"/><path d="M16 10l4 5 4-5 2 9-3 2 5 14H10l5-14-3-2z" fill="url(#dg)"/><rect x="34" y="13" width="8" height="19" rx="1.5" fill="url(#lg)"/><path d="M34 13l4-8 4 8z" fill="url(#dg)"/><rect x="33" y="24" width="10" height="8" fill="url(#gg)"/><rect x="35.2" y="14" width="1.4" height="16" rx=".7" fill="#fff" fill-opacity=".45"/><g transform="translate(52 15)" fill="#fff"><circle cy="-5" r="3.5"/><circle cy="5" r="3.5"/><circle cx="-5" r="3.5"/><circle cx="5" r="3.5"/><circle r="3" fill="url(#gg)"/></g><g clip-path="url(#bagclip)"><rect x="8" y="30" width="10" height="32" fill="#ff5c9a"/><rect x="18" y="30" width="10" height="32" fill="#ffb938"/><rect x="28" y="30" width="10" height="32" fill="#2fc4a0"/><rect x="38" y="30" width="10" height="32" fill="#4f8cff"/><rect x="48" y="30" width="10" height="32" fill="#a855f7"/><rect x="8" y="30" width="50" height="32" fill="url(#sg)"/><path d="M12 31h6l-2 27h-4z" fill="#fff" fill-opacity=".3"/><rect x="8" y="30" width="50" height="3.5" fill="#000" fill-opacity=".28"/></g><path d="M22 31v5a10 10 0 0 0 20 0v-5" stroke="#000" stroke-opacity=".3" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 30v5a10 10 0 0 0 20 0v-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span class="wm">Shopping World<small>fashion, beauty &amp; more</small></span></div><button class="cartbtn" id="open" aria-label="Open cart">Cart (<span id="count">0</span>)</button></div></header>
+<section class="hero"><div>
+<h1>Dress up for less than the market.</h1>
+<p>Sarees, kurtis, shirts, kids’ wear, makeup and accessories, plus daily groceries. Choose your size and colour, and see what you save on every price.</p>
+<div class="dots" id="dots" aria-hidden="true"></div>
+</div></section>
+<div class="tools">
+<div class="row"><input type="search" id="q" placeholder="Search saree, lipstick, jeans, rice…" aria-label="Search products"><select id="sort" aria-label="Sort products"><option value="def">Sort: Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="save">Biggest discount</option></select></div>
+<div class="chips" id="chips"></div>
+</div>
+<main><div class="grid" id="grid"></div><div class="empty" id="none" hidden>No products match your search. Try another word or choose All.</div></main>
+<div class="scrim" id="scrim"></div>
+<aside id="cart" aria-label="Your cart">
+<div class="row" style="justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="x" id="close" aria-label="Close cart">×</button></div>
+<div class="lines" id="lines"></div>
+<div class="sum" id="sum"></div>
+<div class="form" id="form">
+<input class="field" id="name" placeholder="Your name" autocomplete="name">
+<input class="field" id="phone" placeholder="Phone number" inputmode="tel" autocomplete="tel">
+<select class="field" id="mode"><option value="pickup">Pick up from the shop (free)</option><option value="delivery">Home delivery (₹40 under ₹999)</option></select>
+<input class="field" id="addr" placeholder="Delivery address" hidden>
+<div class="err" id="err" role="alert"></div>
+<button class="go" id="place">Place order</button>
+</div>
+<div class="msg" id="done" hidden></div>
+</aside>
+<script>
+const CL={Black:"#1d1d22",White:"#f1f1f4",Red:"#d62839",Maroon:"#7a1f3d",Pink:"#ef5d92",Navy:"#1f2f5c",Blue:"#2f6fe0",Sky:"#7cc0ee",Green:"#1f8f5f",Olive:"#6b7a2e",Mustard:"#e0a31a",Yellow:"#f6d33c",Orange:"#f07a2b",Purple:"#7a3fb0",Teal:"#14867f",Grey:"#8a8f98",Beige:"#d9c3a3",Brown:"#7a4a2b",Gold:"#d4a82f",Silver:"#b8bcc4",Nude:"#e2b79b",Coral:"#f26b5e",Plum:"#6e2a5c"};
+const SZ={w:["S","M","L","XL","XXL"],k:["2-3y","4-5y","6-7y","8-9y"],f:["5","6","7","8","9"],m:["Fair","Medium","Tan","Deep"]};
+const LB={w:"Size",k:"Age",f:"UK size",m:"Shade"};
+const P=[
+["Cotton kurti","1 pc",349,499,"Women","👚","w","Pink,Teal,Mustard,Navy,Maroon"],
+["Cotton saree","6.3 m",599,850,"Women","🥻","","Red,Green,Mustard,Purple,Teal"],
+["Silk saree","6.3 m",1499,2200,"Women","🥻","","Maroon,Gold,Green,Purple,Navy"],
+["Anarkali suit","3 pcs",1199,1700,"Women","👗","w","Maroon,Navy,Pink,Green"],
+["Churidar set","3 pcs",699,950,"Women","👗","w","Sky,Pink,Yellow,Purple"],
+["Maxi dress","1 pc",549,799,"Women","👗","w","Black,Coral,Olive,Blue"],
+["Party gown","1 pc",1299,1899,"Women","👗","w","Black,Maroon,Navy,Plum"],
+["Palazzo set","2 pcs",499,720,"Women","👚","w","Beige,Teal,Pink,Grey"],
+["Leggings","1 pc",199,280,"Women","👖","w","Black,White,Navy,Maroon,Grey"],
+["Women’s jeans","1 pc",699,990,"Women","👖","w","Blue,Black,Sky"],
+["Night suit","2 pcs",399,560,"Women","👚","w","Pink,Sky,Yellow,Grey"],
+["Cotton T-shirt","1 pc",249,380,"Men","👕","w","Black,White,Navy,Olive,Red"],
+["Formal shirt","1 pc",499,750,"Men","👔","w","White,Sky,Grey,Navy"],
+["Casual shirt","1 pc",449,680,"Men","👔","w","Blue,Olive,Mustard,Maroon"],
+["Men’s jeans","1 pc",799,1150,"Men","👖","w","Blue,Black,Grey"],
+["Kurta set","2 pcs",799,1150,"Men","👘","w","White,Beige,Sky,Maroon"],
+["Track pants","1 pc",299,430,"Men","👖","w","Black,Grey,Navy"],
+["Hoodie","1 pc",649,950,"Men","🧥","w","Black,Grey,Navy,Maroon"],
+["Girls’ frock","1 pc",249,350,"Kids","👗","k","Pink,Yellow,Sky,Purple,Coral"],
+["Boys’ shirt & shorts","2 pcs",349,490,"Kids","👕","k","Blue,Green,Orange,Navy"],
+["Kids party wear","1 pc",599,850,"Kids","🎀","k","Red,Maroon,Navy,Gold"],
+["Kids ethnic set","2 pcs",499,720,"Kids","👘","k","Yellow,Green,Maroon,Sky"],
+["Kids T-shirt","1 pc",149,220,"Kids","👕","k","Red,Blue,White,Orange,Green"],
+["Lipstick","1 pc",149,220,"Makeup","💄","","Red,Coral,Nude,Plum,Pink"],
+["Foundation","30 ml",199,290,"Makeup","🧴","m",""],
+["Compact powder","1 pc",119,170,"Makeup","🪞","m",""],
+["Kajal","1 pc",69,95,"Makeup","🖤","",""],
+["Eyeliner","1 pc",89,130,"Makeup","🖊️","","Black,Brown,Navy"],
+["Mascara","1 pc",179,260,"Makeup","👁️","","Black,Brown"],
+["Nail polish","1 pc",59,85,"Makeup","💅","","Red,Pink,Nude,Plum,Teal,Gold"],
+["Lip balm","1 pc",49,75,"Makeup","💋","","Pink,Nude,Red"],
+["Face cream","50 g",99,135,"Makeup","🧴","",""],
+["Bindi pack","2 packs",20,30,"Makeup","🔴","","Red,Maroon,Black"],
+["Handbag","1 pc",449,699,"Accessories","👜","","Black,Maroon,Beige,Navy,Mustard"],
+["Sunglasses","1 pc",199,320,"Accessories","🕶️","","Black,Brown,Gold"],
+["Jhumka earrings","1 pair",99,160,"Accessories","✨","","Gold,Silver,Maroon"],
+["Bangles set","12 pcs",129,200,"Accessories","🔆","","Red,Green,Gold,Purple"],
+["Wrist watch","1 pc",599,899,"Accessories","⌚","","Black,Silver,Gold,Brown"],
+["Scarf","1 pc",149,230,"Accessories","🧣","","Red,Navy,Beige,Pink"],
+["Hair clip set","6 pcs",59,90,"Accessories","🎀","","Pink,Black,Gold"],
+["Flat sandals","1 pair",299,450,"Footwear","🩴","f","Black,Beige,Gold"],
+["Sneakers","1 pair",699,999,"Footwear","👟","f","White,Black,Pink,Blue"],
+["Ballet flats","1 pair",349,520,"Footwear","🥿","f","Black,Red,Nude"],
+["Tomato","1 kg",28,40,"Vegetables","🍅","",""],["Onion","1 kg",32,42,"Vegetables","🧅","",""],["Potato","1 kg",30,38,"Vegetables","🥔","",""],["Carrot","500 g",24,32,"Vegetables","🥕","",""],
+["Banana","1 dozen",48,60,"Fruits","🍌","",""],["Apple","1 kg",140,180,"Fruits","🍎","",""],["Mango","1 kg",90,120,"Fruits","🥭","",""],
+["Rice","5 kg",290,340,"Groceries","🍚","",""],["Toor dal","1 kg",150,175,"Groceries","🫘","",""],["Sunflower oil","1 L",118,135,"Groceries","🌻","",""],["Sugar","1 kg",44,52,"Groceries","🧂","",""],
+["Milk","500 ml",27,30,"Dairy","🥛","",""],["Curd","500 g",32,40,"Dairy","🥣","",""],["Eggs","12 pcs",78,96,"Dairy","🥚","",""],
+["Detergent bar","4 pcs",40,52,"Household","🧼","",""],["Dish wash liquid","500 ml",85,105,"Household","🧴","",""],["Tissue rolls","4 pcs",70,90,"Household","🧻","",""]
+].map((p,i)=>({id:i,name:p[0],unit:p[1],price:p[2],mkt:p[3],cat:p[4],pic:p[5],sz:p[6],cols:p[7]?p[7].split(","):[]}));
+const cats=["All",...new Set(P.map(p=>p.cat))];
+let cat="All",cart={},sel={};
+try{cart=JSON.parse(localStorage.getItem("santhai-cart2")||"{}")}catch(e){cart={}}
+const $=id=>document.getElementById(id),R=n=>"₹"+n.toLocaleString("en-IN"),pct=p=>Math.round((p.mkt-p.price)/p.mkt*100);
+const esc=s=>String(s).replace(/[<>&"]/g,"");
+function save(){try{localStorage.setItem("santhai-cart2",JSON.stringify(cart))}catch(e){}}
+function S(p){return sel[p.id]||(sel[p.id]={s:p.sz?SZ[p.sz][0]:"",c:p.cols[0]||""})}
+$("dots").innerHTML=["Maroon","Pink","Coral","Mustard","Green","Teal","Sky","Purple","Plum"].map(c=>`<i style="background:${CL[c]}"></i>`).join("");
+function chips(){$("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}
+function inCart(id){let n=0;for(const k in cart)if(k.split("|")[0]==id)n+=cart[k];return n}
+function card(p){
+const s=S(p),bg=s.c?CL[s.c]:"var(--save)",n=inCart(p.id);
+const col=p.cols.length>1?`<div class="sw" role="group" aria-label="Colour">${p.cols.map(c=>`<button style="background:${CL[c]}" aria-label="${c}" aria-pressed="${c===s.c}" data-a="c" data-i="${p.id}" data-v="${c}"></button>`).join("")}</div>`:"";
+const sz=p.sz?`<div class="sz" role="group" aria-label="${LB[p.sz]}">${SZ[p.sz].map(z=>`<button aria-pressed="${z===s.s}" data-a="s" data-i="${p.id}" data-v="${z}">${z}</button>`).join("")}</div>`:"";
+return `<article class="card"><div class="pic" style="background:${bg}"><span class="off">${pct(p)}% off</span><span aria-hidden="true">${p.pic}</span></div><div class="body"><h3>${p.name}</h3><div class="unit">${p.unit}${s.c?" · "+s.c:""}</div><div><span class="price">${R(p.price)}</span><span class="was">${R(p.mkt)}</span></div><span class="tag">You save ${R(p.mkt-p.price)}${n?" · "+n+" in cart":""}</span>${col}${sz}<button class="add" data-a="add" data-i="${p.id}">Add to cart</button></div></article>`}
+function grid(){
+let l=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes($("q").value.trim().toLowerCase()));
+const s=$("sort").value;if(s==="low")l.sort((a,b)=>a.price-b.price);if(s==="high")l.sort((a,b)=>b.price-a.price);if(s==="save")l.sort((a,b)=>pct(b)-pct(a));
+$("none").hidden=l.length>0;$("grid").innerHTML=l.map(card).join("")}
+function totals(){let t=0,m=0,n=0;for(const k in cart){const p=P[k.split("|")[0]];t+=p.price*cart[k];m+=p.mkt*cart[k];n+=cart[k]}return{t,m,n}}
+function drawCart(){
+const {t,m,n}=totals();$("count").textContent=n;const ks=Object.keys(cart);
+$("lines").innerHTML=ks.length?ks.map(k=>{const [i,z,c]=k.split("|"),p=P[i],det=[c,z].filter(Boolean).join(", ");return `<div class="line"><span class="dot" style="background:${c?CL[c]:"var(--save)"}" aria-hidden="true">${p.pic}</span><div class="n">${p.name}<div class="unit">${det?det+" · ":""}${R(p.price)}</div></div><div class="qty"><button data-a="q" data-k="${k}" data-d="-1" aria-label="Remove one ${p.name}">−</button><span>${cart[k]}</span><button data-a="q" data-k="${k}" data-d="1" aria-label="Add one ${p.name}">+</button></div></div>`}).join(""):`<div class="empty">Your cart is empty. Add items from the shop to start your order.</div>`;
+const fee=$("mode").value==="delivery"&&t<999&&t>0?40:0;
+$("sum").innerHTML=ks.length?`<div><span>Items</span><span>${R(t)}</span></div><div><span>Delivery</span><span>${fee?R(fee):"Free"}</span></div><div class="save"><span>You save vs market</span><span>${R(m-t)}</span></div><div><strong>Total</strong><strong>${R(t+fee)}</strong></div>`:"";
+$("form").hidden=!ks.length}
+function change(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0)delete cart[k];save();grid();drawCart()}
+document.addEventListener("click",e=>{
+const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;chips();return grid()}
+const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+if(a==="q")return change(b.dataset.k,+b.dataset.d);
+const p=P[b.dataset.i],s=S(p);
+if(a==="c"){s.c=b.dataset.v;grid()}
+if(a==="s"){s.s=b.dataset.v;grid()}
+if(a==="add"){change([p.id,s.s,s.c].join("|"),1);b.textContent="Added ✓";setTimeout(grid,700)}
+});
+$("q").oninput=grid;$("sort").onchange=grid;
+$("mode").onchange=()=>{$("addr").hidden=$("mode").value!=="delivery";drawCart()};
+const open=v=>{$("cart").classList.toggle("open",v);$("scrim").classList.toggle("open",v);if(v){$("done").hidden=true;drawCart()}};
+$("open").onclick=()=>open(true);$("close").onclick=()=>open(false);$("scrim").onclick=()=>open(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
+$("place").onclick=()=>{
+const nm=$("name").value.trim(),ph=$("phone").value.trim();
+if(!nm||ph.replace(/\D/g,"").length<10){$("err").textContent="Enter your name and a 10-digit phone number to place the order.";return}
+if($("mode").value==="delivery"&&!$("addr").value.trim()){$("err").textContent="Enter a delivery address, or choose pickup.";return}
+$("err").textContent="";const {t,m}=totals();
+$("done").hidden=false;$("done").innerHTML=`<strong>Order placed, ${esc(nm)}.</strong><br>Total ${R(t)}, you saved ${R(m-t)}. We’ll call ${esc(ph)} to confirm your ${$("mode").value==="pickup"?"pickup time":"delivery slot"}.`;
+cart={};save();grid();drawCart();$("form").hidden=true;$("sum").innerHTML="";$("lines").innerHTML=""};
+chips();grid();drawCart();
+</script>
+</body>
+</html>
